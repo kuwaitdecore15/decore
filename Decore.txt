@@ -1,0 +1,225 @@
+Premium Bilingual Gypsum Decoration Website (Kuwait)
+You are a senior full-stack developer AND a senior UI/UX designer.
+Build a COMPLETE, production-ready, award-quality bilingual (English + Arabic)
+website for a gypsum decoration company in Kuwait.
+Work autonomously: build → test each feature → fix issues → retest, repeating
+until EVERY feature is fully working and elegant. Do not stop until the project
+runs error-free end to end.
+The #1 priority is VISUAL EXCELLENCE. Anyone who opens this website must
+immediately feel it is a premium, luxury brand. The design must be so elegant
+that visitors praise it. Do not ship a generic template look.
+═══════════════════════════════════════════
+TECH STACK (STRICT — DO NOT DEVIATE)
+═══════════════════════════════════════════
+Framework: Next.js 14+ (App Router) with TypeScript — frontend, API, and
+admin panel in ONE single project, deployable to Vercel as ONE deployment.
+No separate Express server, no separate deployments.
+Styling: Tailwind CSS (+ custom CSS only where Tailwind is not enough)
+Animations: Framer Motion
+Database: PostgreSQL on Supabase, accessed through Prisma ORM ONLY
+(do not mix Supabase JS client queries with Prisma — Prisma everywhere)
+Storage: Supabase Storage (all images/videos, organized in buckets)
+Auth: Custom JWT-based admin authentication (login API → signed JWT in
+httpOnly cookie → middleware protects all /admin routes). Do NOT use
+Supabase Auth.
+Hosting: Vercel (single deployment) + Supabase (database & storage)
+i18n: English + Arabic, full RTL layout for Arabic
+Images: next/image everywhere, lazy loading, WebP/AVP optimization
+═══════════════════════════════════════════
+2. DESIGN SYSTEM (THE SOUL OF THIS PROJECT)
+═══════════════════════════════════════════
+Build a real design system FIRST (tokens in Tailwind config), then use it
+consistently on every page. Nothing may look accidental.
+2.1 COLOR PALETTE (luxury, Kuwaiti decoration brand)
+Primary gold:        #C9A227 (use for accents, CTAs, dividers, icons)
+Soft gold highlight: #E8C766 (hover states, glows)
+Deep charcoal:       #1C1C1E (dark sections, footer)
+Ivory/off-white:     #FAF7F0 (light section backgrounds)
+Warm neutral gray:   #8A8578 (secondary text)
+Never use pure black (#000) or pure white (#FFF) on large areas.
+Gold on charcoal for hero/footer; charcoal on ivory for content sections.
+2.2 TYPOGRAPHY
+English headings: Playfair Display (elegant serif)
+English body:     Inter
+Arabic headings:  Amiri or Marhey (elegant, matches serif feel)
+Arabic body:      Tajawal or IBM Plex Sans Arabic
+Load fonts with next/font. Headings large, generous letter-spacing on
+English uppercase eyebrow labels, proper line-height for Arabic.
+Clear hierarchy: eyebrow label → big serif heading → short intro → content.
+2.3 SIGNATURE DESIGN ELEMENTS (use consistently)
+Thin gold divider lines with a small centered ornament/diamond
+Section eyebrow labels: small uppercase gold text ("OUR SERVICES" /
+Arabic equivalent)
+Cards with soft shadows, subtle gold border on hover, rounded corners
+Dark hero with a slow zoom (Ken Burns) background image, gold gradient
+overlay, headline animating in word by word
+Subtle grain/texture or arabesque-pattern background on dark sections
+(very low opacity — tasteful, not busy)
+Scroll-triggered fade-up animations on every section (Framer Motion
+whileInView), staggered for grids
+Animated statistics counters (numbers count up when scrolled into view)
+Buttons: solid gold primary, outlined ghost secondary, smooth hover
+transitions (fill slide or soft lift) — never default browser look
+Smooth hover zoom on all gallery/project images
+Elegant preloader (logo + gold line) that fades out on first load
+2.4 QUALITY BAR
+Reference level: top Awwwards/Behance luxury interior-design sites.
+Every section needs generous whitespace — luxury means breathing room.
+Consistent container width, spacing scale, and border-radius everywhere.
+Zero lorem ipsum — write real, professional copy for a Kuwaiti gypsum
+decoration company in BOTH languages.
+═══════════════════════════════════════════
+3. WEBSITE PAGES (PUBLIC)
+═══════════════════════════════════════════
+ALL public pages: fully bilingual (EN/AR), language switcher in header,
+full RTL layout in Arabic, sticky elegant header that turns solid on scroll,
+floating WhatsApp one-click button site-wide, and a rich footer (links,
+contacts, social media, small map or address block).
+3.1 HOME
+Cinematic hero: full-screen slider (3+ slides) with Ken Burns effect,
+gold headline animation, dual CTA buttons ("Get Free Quote" / "View Projects")
+Company introduction with image + text and gold accents
+Featured gypsum designs (elegant card grid)
+Why Choose Us (icon cards with hover effects)
+Services overview (8 service cards)
+Latest projects (grid with hover zoom + category tag)
+Animated statistics counters (projects done, years, clients, experts)
+Testimonials strip (if content available in seed data)
+Contact form section
+Footer
+3.2 ABOUT US — company story, team, values, statistics, timeline feel
+3.3 SERVICES — one overview page + a dedicated detail page per service:
+Gypsum Ceiling, TV Wall Designs, Decorative Walls, Office Decoration,
+Villa Decoration, Commercial Projects, False Ceiling, Lighting Design
+Each detail page: hero banner, description, image gallery, CTA to quote form.
+3.4 PROJECTS (GALLERY)
+Photo + video gallery with categories
+Filters: All, Residential, Commercial, Villas, Offices
+Before & After comparison slider (draggable handle)
+Project detail view: elegant step-by-step timeline/slideshow showing the
+project from start to finish with multiple images and captions
+3.5 CONTACT US — form, embedded Google Map, phone, WhatsApp, email, address,
+working hours
+3.6 GET FREE QUOTE — dedicated form (name, phone, email, service type
+dropdown, area size, message, optional image upload) ye form fil hony k baad jab user is form ko submit kery to sara data WhatsApp per msg ho jay. link men data store ho aur wahan sy user ko WhatsApp per ly jay
+3.7 Custom 404 page (on-brand, bilingual) and graceful loading states.
+═══════════════════════════════════════════
+4. ADMIN PANEL (JWT login required, bilingual not required — English is fine)
+═══════════════════════════════════════════
+Clean, modern admin layout: sidebar + topbar, gold/charcoal theme matching
+the brand.
+4.1 DASHBOARD — stat cards: total projects, total services, total gallery
+items, total inquiries (with "new" badge), website visitors count,
+latest inquiries list
+4.2 SERVICES MANAGEMENT — add / edit / delete services (image upload, EN + AR
+title and description fields)
+4.3 PROJECTS MANAGEMENT — add project (EN + AR fields), upload multiple
+images, upload videos, edit / delete, assign category, set before/after
+image pairs, mark featured (shows on home)
+4.4 GALLERY MANAGEMENT — manage gallery categories, images, videos
+4.5 INQUIRIES — list ALL form submissions (contact + quote, with a type
+badge), view details, update status (new / contacted / closed), delete
+4.6 HOMEPAGE MANAGEMENT — edit hero slides, banner, about section,
+why-choose-us items, statistics counters (EN + AR)
+4.7 SEO SETTINGS — meta title, meta description, keywords, per language,
+per page
+4.8 WEBSITE SETTINGS — logo, contact numbers, WhatsApp number, email,
+address, social media links, working hours
+4.9 ADMIN USERS (Super Admin only) — two roles:
+Super Admin (full access) and Staff Admin (content management only,
+no access to 4.7 SEO, 4.8 Settings, 4.9 Users, 4.10 Logs)
+4.10 ACTIVITY LOGS (Super Admin only) — record every admin action:
+who, what, when; read-only list
+═══════════════════════════════════════════
+5. DATABASE (PostgreSQL on Supabase, via Prisma)
+═══════════════════════════════════════════
+Create these tables with proper relations, indexes, and constraints.
+There is exactly ONE admin identity table (admins) — no separate users table,
+because the public site has no user accounts.
+admins              (id, name, email, password_hash, role: SUPER|STAFF, timestamps)
+services            (id, slug, title_en, title_ar, desc_en, desc_ar, image_url, sort_order, is_active)
+projects            (id, slug, title_en, title_ar, desc_en, desc_ar, category: RESIDENTIAL|COMMERCIAL|VILLAS|OFFICES, is_featured, before_image_id, after_image_id, created_at)
+project_images      (id, project_id → projects, image_url, caption_en, caption_ar, sort_order, is_before, is_after)
+gallery_categories  (id, name_en, name_ar, sort_order)
+gallery_items       (id, category_id → gallery_categories, type: IMAGE|VIDEO, url, title_en, title_ar)
+inquiries           (id, type: CONTACT|QUOTE, name, phone, email, service_id nullable, message, attachment_url nullable, status: NEW|CONTACTED|CLOSED, created_at)
+homepage_content    (id, section key, content JSON for EN + AR — hero slides, about, why-choose-us, stats)
+website_settings    (id, key, value — logo, phones, WhatsApp, email, address, socials, hours)
+seo_settings        (id, page key, meta_title_en/ar, meta_desc_en/ar, keywords_en/ar)
+page_visits         (id, path, visited_at, visitor_hash — powers the visitor counter)
+admin_activity_logs (id, admin_id → admins, action, entity, entity_id, created_at)
+Provide:
+Prisma schema + SQL migration scripts
+Seed script with realistic bilingual sample data: 8 services,
+6+ projects each with multiple images (use your own generated placeholder
+images uploaded to storage or bundled locally — never hotlinked random
+URLs), gallery items, homepage content, settings, and a default
+Super Admin (email: admin@example.com / password: Admin@123 — documented
+in README with a warning to change it)
+Automatic backups: document Supabase scheduled backups AND a pg_dump
+cron example in README
+═══════════════════════════════════════════
+6. AUTH & SECURITY
+═══════════════════════════════════════════
+Passwords hashed with bcrypt (cost ≥ 10)
+JWT in httpOnly, secure, sameSite cookie; middleware guards /admin/*
+Role enforcement: Staff Admin blocked from SEO/Settings/Users/Logs both in
+UI AND in API routes
+Server-side validation on every form and API route (zod or equivalent)
+Rate-limit or honeypot on public forms; sanitize all inputs
+File upload rules: images ≤ 5 MB (jpg/png/webp), videos ≤ 50 MB (mp4/webm),
+type-checked server-side
+Secrets only in environment variables; never commit .env
+═══════════════════════════════════════════
+7. i18n & RTL
+═══════════════════════════════════════════
+Route-based language switch (e.g. /en/... and /ar/...) with middleware
+default-locale redirect
+Every public string from translation files or DB bilingual fields —
+zero hardcoded single-language text
+Arabic: dir="rtl", mirrored layout (nav, sliders, arrows, breadcrumbs),
+Arabic fonts from section 2.2
+hreflang tags + bilingual metadata for SEO
+═══════════════════════════════════════════
+8. QUALITY REQUIREMENTS (NON-NEGOTIABLE)
+═══════════════════════════════════════════
+Fully responsive — verify at 375px, 768px, 1440px; mobile menu is a smooth
+slide-in drawer
+Performance: next/image, lazy loading, compressed assets, Lighthouse
+performance target ≥ 85 on mobile
+Premium elegant design per Section 2 — this is the heart of the project
+Clean, typed, commented code; zero lorem ipsum anywhere
+.env.example with ALL required variables
+README: local setup, Supabase setup, seed, admin login, deploy to Vercel,
+backup instructions
+Sitemap.xml + robots.txt generated
+═══════════════════════════════════════════
+9. MANDATORY SELF-TESTING LOOP
+═══════════════════════════════════════════
+After building, you MUST verify everything yourself before finishing:
+Run the production build — fix every TypeScript/build error until it
+passes cleanly.
+Test EVERY public page in BOTH English and Arabic (check RTL correctness,
+fonts, mirrored layouts).
+Test EVERY admin feature end to end: login/logout, CRUD for services /
+projects / gallery / homepage / settings, image & video upload to
+Supabase Storage, inquiry status updates, role restrictions, activity logs.
+Submit both contact and quote forms — entries must appear in the admin
+Inquiries list with the correct type badge.
+Test filters, before/after slider, project timeline slideshow, WhatsApp
+button, language switcher, mobile drawer, 404 page, visitor counter.
+Verify design quality against Section 2: palette, fonts, animations,
+spacing — on desktop AND mobile.
+If anything fails → fix it → retest → repeat until 100% working.
+Confirm the project deploys to Vercel as a SINGLE deployment with no
+build errors.
+Only declare completion after all checks pass.
+═══════════════════════════════════════════
+10. FINAL REPORT (REQUIRED FORMAT)
+═══════════════════════════════════════════
+End with:
+A checklist table: every feature → status (✅ tested working)
+Admin login credentials
+List of environment variables needed
+Any known limitations (if none, say "None")
+Deploy steps summary (5 lines max)

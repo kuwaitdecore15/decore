@@ -1,0 +1,202 @@
+// Decore Kuwait — database schema (PostgreSQL on Supabase, accessed via Prisma only)
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider  = "postgresql"
+  url       = env("DATABASE_URL")
+  directUrl = env("DIRECT_URL")
+}
+
+enum AdminRole {
+  SUPER
+  STAFF
+}
+
+enum ProjectCategory {
+  RESIDENTIAL
+  COMMERCIAL
+  VILLAS
+  OFFICES
+}
+
+enum GalleryItemType {
+  IMAGE
+  VIDEO
+}
+
+enum InquiryType {
+  CONTACT
+  QUOTE
+}
+
+enum InquiryStatus {
+  NEW
+  CONTACTED
+  CLOSED
+}
+
+// The single identity table — public site has no user accounts.
+model Admin {
+  id            String             @id @default(cuid())
+  name          String
+  email         String             @unique
+  passwordHash  String             @map("password_hash")
+  role          AdminRole          @default(STAFF)
+  createdAt     DateTime           @default(now()) @map("created_at")
+  updatedAt     DateTime           @updatedAt @map("updated_at")
+  activityLogs  AdminActivityLog[]
+
+  @@map("admins")
+}
+
+model Service {
+  id          String     @id @default(cuid())
+  slug        String     @unique
+  titleEn     String     @map("title_en")
+  titleAr     String     @map("title_ar")
+  descEn      String     @map("desc_en")
+  descAr      String     @map("desc_ar")
+  imageUrl    String?    @map("image_url")
+  sortOrder   Int        @default(0) @map("sort_order")
+  isActive    Boolean    @default(true) @map("is_active")
+  createdAt   DateTime   @default(now()) @map("created_at")
+  updatedAt   DateTime   @updatedAt @map("updated_at")
+  inquiries   Inquiry[]
+
+  @@index([isActive, sortOrder])
+  @@map("services")
+}
+
+model Project {
+  id            String          @id @default(cuid())
+  slug          String          @unique
+  titleEn       String          @map("title_en")
+  titleAr       String          @map("title_ar")
+  descEn        String          @map("desc_en")
+  descAr        String          @map("desc_ar")
+  category      ProjectCategory
+  isFeatured    Boolean         @default(false) @map("is_featured")
+  beforeImageId String?         @map("before_image_id")
+  afterImageId  String?         @map("after_image_id")
+  createdAt     DateTime        @default(now()) @map("created_at")
+  updatedAt     DateTime        @updatedAt @map("updated_at")
+  images        ProjectImage[]
+
+  @@index([category])
+  @@index([isFeatured])
+  @@map("projects")
+}
+
+model ProjectImage {
+  id         String   @id @default(cuid())
+  projectId  String   @map("project_id")
+  project    Project  @relation(fields: [projectId], references: [id], onDelete: Cascade)
+  imageUrl   String   @map("image_url")
+  captionEn  String?  @map("caption_en")
+  captionAr  String?  @map("caption_ar")
+  sortOrder  Int      @default(0) @map("sort_order")
+  isBefore   Boolean  @default(false) @map("is_before")
+  isAfter    Boolean  @default(false) @map("is_after")
+
+  @@index([projectId, sortOrder])
+  @@map("project_images")
+}
+
+model GalleryCategory {
+  id        String         @id @default(cuid())
+  nameEn    String         @map("name_en")
+  nameAr    String         @map("name_ar")
+  sortOrder Int            @default(0) @map("sort_order")
+  items     GalleryItem[]
+
+  @@map("gallery_categories")
+}
+
+model GalleryItem {
+  id         String           @id @default(cuid())
+  categoryId String?          @map("category_id")
+  category   GalleryCategory? @relation(fields: [categoryId], references: [id], onDelete: SetNull)
+  type       GalleryItemType  @default(IMAGE)
+  url        String
+  titleEn    String?          @map("title_en")
+  titleAr    String?          @map("title_ar")
+  createdAt  DateTime         @default(now()) @map("created_at")
+
+  @@index([categoryId])
+  @@map("gallery_items")
+}
+
+model Inquiry {
+  id            String        @id @default(cuid())
+  type          InquiryType
+  name          String
+  phone         String
+  email         String?
+  serviceId     String?       @map("service_id")
+  service       Service?      @relation(fields: [serviceId], references: [id], onDelete: SetNull)
+  areaSize      String?       @map("area_size")
+  message       String
+  attachmentUrl String?       @map("attachment_url")
+  status        InquiryStatus @default(NEW)
+  createdAt     DateTime      @default(now()) @map("created_at")
+
+  @@index([status, createdAt])
+  @@map("inquiries")
+}
+
+// One row per homepage section; `content` holds the bilingual JSON payload.
+model HomepageContent {
+  id        String   @id @default(cuid())
+  section   String   @unique // hero | about | why_choose_us | stats | testimonials
+  content   Json
+  updatedAt DateTime @updatedAt @map("updated_at")
+
+  @@map("homepage_content")
+}
+
+model WebsiteSetting {
+  id    String @id @default(cuid())
+  key   String @unique // logo, phone, whatsapp, email, address_*, socials, hours_*
+  value String
+
+  @@map("website_settings")
+}
+
+model SeoSetting {
+  id          String  @id @default(cuid())
+  page        String  @unique // home | about | services | projects | gallery | contact | quote
+  metaTitleEn String  @map("meta_title_en")
+  metaTitleAr String  @map("meta_title_ar")
+  metaDescEn  String  @map("meta_desc_en")
+  metaDescAr  String  @map("meta_desc_ar")
+  keywordsEn  String? @map("keywords_en")
+  keywordsAr  String? @map("keywords_ar")
+
+  @@map("seo_settings")
+}
+
+model PageVisit {
+  id          String   @id @default(cuid())
+  path        String
+  visitorHash String   @map("visitor_hash")
+  visitedAt   DateTime @default(now()) @map("visited_at")
+
+  @@index([visitedAt])
+  @@map("page_visits")
+}
+
+model AdminActivityLog {
+  id        String   @id @default(cuid())
+  adminId   String   @map("admin_id")
+  admin     Admin    @relation(fields: [adminId], references: [id], onDelete: Cascade)
+  action    String   // create | update | delete | login | status_change
+  entity    String   // service | project | gallery_item | inquiry | ...
+  entityId  String?  @map("entity_id")
+  detail    String?
+  createdAt DateTime @default(now()) @map("created_at")
+
+  @@index([createdAt])
+  @@map("admin_activity_logs")
+}
