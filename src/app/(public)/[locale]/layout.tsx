@@ -42,7 +42,13 @@ export async function generateMetadata({
       default: dict.seo.homeTitle,
       template: "%s | Decore Kuwait",
     },
-    icons: { icon: "/favicon.ico" },
+    icons: {
+      icon: [
+        { url: "/favicon.ico", sizes: "any" },
+        { url: "/favicon.svg", type: "image/svg+xml" },
+      ],
+      shortcut: "/favicon.ico",
+    },
     description: dict.seo.homeDesc,
     alternates: {
       canonical: `/${locale}`,

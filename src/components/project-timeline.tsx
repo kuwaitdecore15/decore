@@ -1,3 +1,4 @@
+import Image from "next/image";
 import Reveal from "@/components/reveal";
 
 /**
@@ -54,10 +55,12 @@ export default function ProjectTimeline({
                         className="aspect-[4/3] w-full object-cover"
                       />
                     ) : (
-                      <img
+                      <Image
                         src={step.imageUrl}
                         alt={step.caption}
-                        loading="lazy"
+                        width={1200}
+                        height={900}
+                        sizes="(min-width: 768px) 50vw, 100vw"
                         className="aspect-[4/3] w-full object-cover"
                       />
                     )}

@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import Image from "next/image";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import {
@@ -63,13 +64,14 @@ export default async function HomePage({
   const dict = getDictionary(locale);
   const isAr = locale === "ar";
 
-  const [hero, about, why, stats, testimonials, services, featured, latest, settings] =
+  const [hero, about, why, stats, testimonials, banner, services, featured, latest, settings] =
     await Promise.all([
       getHomepageContent("hero"),
       getHomepageContent("about"),
       getHomepageContent("why_choose_us"),
       getHomepageContent("stats"),
       getHomepageContent("testimonials"),
+      getHomepageContent("banner"),
       getServices(),
       getFeaturedProjects(),
       getProjects(),
@@ -111,10 +113,12 @@ export default async function HomePage({
                 className="absolute -bottom-5 -end-5 h-full w-full rounded-card border border-gold/40"
               />
               <div className="relative overflow-hidden rounded-card shadow-card">
-                <img
+                <Image
                   src={about.imageUrl}
                   alt={isAr ? about.titleAr : about.titleEn}
-                  loading="lazy"
+                  width={1200}
+                  height={900}
+                  sizes="(min-width: 1024px) 50vw, 100vw"
                   className="aspect-[4/3] w-full object-cover"
                 />
               </div>
@@ -190,7 +194,7 @@ export default async function HomePage({
       ) : null}
 
       {/* ── Why choose us ────────────────────────────────────────────── */}
-      <section className="relative overflow-hidden bg-charcoal py-20 lg:py-28">
+      <section className="bg-arabesque relative overflow-hidden bg-charcoal py-20 lg:py-28">
         <div
           aria-hidden
           className="pointer-events-none absolute -top-40 end-0 h-96 w-96 rounded-full bg-gold/10 blur-3xl"
@@ -251,7 +255,7 @@ export default async function HomePage({
       </section>
 
       {/* ── Stats counters ───────────────────────────────────────────── */}
-      <section className="relative overflow-hidden bg-charcoal py-16 lg:py-20">
+      <section className="bg-arabesque relative overflow-hidden bg-charcoal py-16 lg:py-20">
         <div
           aria-hidden
           className="pointer-events-none absolute inset-0 bg-[radial-gradient(ellipse_at_center,rgba(201,162,39,0.12),transparent_65%)]"
@@ -279,6 +283,49 @@ export default async function HomePage({
           </div>
         </div>
       </section>
+
+      {/* ── Promotional banner (§4.6) ────────────────────────────────── */}
+      {(isAr ? banner.titleAr : banner.titleEn) ? (
+        <section className="relative overflow-hidden border-y border-gold/20 bg-charcoal">
+          {banner.imageUrl ? (
+            <Image
+              src={banner.imageUrl}
+              alt=""
+              fill
+              sizes="100vw"
+              className="object-cover opacity-25"
+            />
+          ) : null}
+          <div
+            aria-hidden
+            className="absolute inset-0 bg-gradient-to-r from-charcoal via-charcoal/75 to-charcoal/45 rtl:bg-gradient-to-l"
+          />
+          <div aria-hidden className="bg-arabesque pointer-events-none absolute inset-0" />
+          <div className="container relative flex flex-col items-start gap-8 py-16 lg:flex-row lg:items-center lg:justify-between lg:py-20">
+            <Reveal className="max-w-2xl">
+              <p className="text-xs font-semibold uppercase tracking-eyebrow text-gold">
+                {isAr ? banner.eyebrowAr : banner.eyebrowEn}
+              </p>
+              <h2 className="mt-4 font-heading text-3xl leading-tight text-ivory md:text-4xl">
+                {isAr ? banner.titleAr : banner.titleEn}
+              </h2>
+              <GoldDivider tone="dark" className="mt-6 justify-start" />
+              <p className="mt-5 leading-relaxed text-ivory/65">
+                {isAr ? banner.textAr : banner.textEn}
+              </p>
+            </Reveal>
+            <Reveal delay={0.15}>
+              <Link
+                href={`/${locale}${banner.ctaLink || "/quote"}`}
+                className="inline-flex shrink-0 items-center gap-3 rounded-full bg-gold px-9 py-4 text-xs font-bold uppercase tracking-widest text-charcoal shadow-gold transition hover:bg-gold-light"
+              >
+                {isAr ? banner.ctaLabelAr : banner.ctaLabelEn}
+                <ArrowRight className="h-4 w-4 rtl:rotate-180" />
+              </Link>
+            </Reveal>
+          </div>
+        </section>
+      ) : null}
 
       {/* ── Latest projects ──────────────────────────────────────────── */}
       <section className="py-20 lg:py-28">
@@ -340,7 +387,7 @@ export default async function HomePage({
       ) : null}
 
       {/* ── Contact section ──────────────────────────────────────────── */}
-      <section className="relative overflow-hidden bg-charcoal py-20 lg:py-28">
+      <section className="bg-arabesque relative overflow-hidden bg-charcoal py-20 lg:py-28">
         <div
           aria-hidden
           className="pointer-events-none absolute -bottom-40 start-0 h-96 w-96 rounded-full bg-gold/10 blur-3xl"

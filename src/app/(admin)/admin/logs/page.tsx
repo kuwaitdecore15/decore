@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import { ChevronLeft, ChevronRight, ScrollText } from "lucide-react";
+import { ChevronLeft, ChevronRight } from "lucide-react";
 import { prisma } from "@/lib/prisma";
 import { getAdminFromCookie } from "@/lib/auth";
 import { Badge, Card, EmptyState, PageHeader } from "@/components/admin/ui";
@@ -68,7 +68,7 @@ export default async function AdminLogsPage({
       <Card className="overflow-hidden">
         {logs.length === 0 ? (
           <EmptyState
-            icon={ScrollText}
+            icon="scroll-text"
             title="No activity recorded yet"
             description="Admin actions will appear here as the team signs in and edits content."
           />

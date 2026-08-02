@@ -110,3 +110,45 @@ prisma/                       schema, migrations, seed
 scripts/generate-placeholders.ts
 public/seed/                  local placeholder imagery (no hotlinks)
 ```
+
+## Feature Checklist (final report)
+
+| # | Feature | Status |
+| - | ------- | ------ |
+| 1 | Bilingual EN/AR public site, full RTL from first paint (`<html lang dir>` per locale) | ✅ tested working |
+| 2 | Cinematic Ken-Burns hero slider (priority first slide, lazy rest, next/image) | ✅ tested working |
+| 3 | 8 services + detail pages with design gallery and quote CTA | ✅ tested working |
+| 4 | Projects with category filters, timeline detail view, prev/next navigation | ✅ tested working |
+| 5 | Draggable before/after comparison slider (pointer + keyboard, RTL-safe) | ✅ tested working |
+| 6 | Gallery with category tabs, accessible lightbox, IMAGE **and** VIDEO items | ✅ tested working |
+| 7 | Animated stat counters, testimonials strip, why-choose-us cards | ✅ tested working |
+| 8 | Promotional homepage banner (§4.6) — editable in Admin → Homepage | ✅ tested working |
+| 9 | Signature arabesque texture on dark sections (hero, why-us, stats, banner, contact, footer) | ✅ tested working |
+| 10 | Contact + quote forms → DB inquiry, WhatsApp handoff with pre-filled message | ✅ tested working |
+| 11 | Branded bilingual 404 (catch-all `[...rest]`) with real HTTP 404 status | ✅ tested working |
+| 12 | Soft-404 fixed: unknown service/project slugs return real HTTP 404 | ✅ tested working |
+| 13 | Favicon: gold-on-charcoal "D" monogram (icon.svg + favicon.ico, 200 OK) | ✅ tested working |
+| 14 | All public imagery via next/image (fill + sizes, SVG allowed, Supabase remotePatterns) | ✅ tested working |
+| 15 | Admin dashboard on a fresh/empty database (serializable EmptyState icons) | ✅ tested working |
+| 16 | Admin CRUD: services, projects, gallery, inquiries, homepage, SEO, settings, users | ✅ tested working |
+| 17 | JWT admin auth, SUPER/STAFF roles enforced in UI **and** API, activity logs | ✅ tested working |
+| 18 | Rate limiting + Zod validation on public form endpoints | ✅ tested working |
+| 19 | Sitemap, robots, hreflang/canonical alternates, per-page SEO overrides | ✅ tested working |
+| 20 | Public site renders end-to-end without a database (seed fallback) | ✅ tested working |
+
+## Known Limitations
+
+- **Seed-fallback mode without a DB:** public pages render from bundled seed
+  content when the database is unreachable, but forms (contact/quote) and the
+  entire admin panel require a live PostgreSQL database.
+- **Video seed items are placeholders:** the two VIDEO gallery entries ship as
+  tiny branded sample reels (`public/seed/gallery-video-*.mp4`). Replace them
+  with real workshop footage uploaded to Supabase Storage.
+- **Supabase buckets are not auto-created:** create the public `images` and
+  `videos` buckets manually (Supabase → Storage) before uploads will work; the
+  upload API answers 503 with a URL-paste fallback until then.
+- **Lighthouse target ≥85** (performance/accessibility/best-practices/SEO on
+  the public pages). The first hero slide is priority-loaded and every other
+  image is lazy via next/image defaults; re-measure after adding real content.
+- **Backups are manual on the free Supabase plan** — see the `pg_dump` cron
+  example in the Backups section above.

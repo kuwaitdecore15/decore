@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import Image from "next/image";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { ArrowLeft, ArrowRight } from "lucide-react";
@@ -73,9 +74,11 @@ export default async function ServiceDetailPage({
     <main>
       {/* Hero banner */}
       <section className="relative flex min-h-[70vh] items-end overflow-hidden bg-charcoal">
-        <img
+        <Image
           src={service.imageUrl}
           alt={title}
+          fill
+          sizes="100vw"
           className="absolute inset-0 h-full w-full object-cover opacity-60"
         />
         <div
@@ -142,10 +145,12 @@ export default async function ServiceDetailPage({
               {gallery.map((g, i) => (
                 <Reveal key={`${g.url}-${i}`} delay={(i % 3) * 0.08}>
                   <div className="group overflow-hidden rounded-card border border-charcoal/5 shadow-card transition-all duration-500 hover:border-gold/40 hover:shadow-card-hover">
-                    <img
+                    <Image
                       src={g.url}
                       alt={isAr ? g.titleAr : g.titleEn}
-                      loading="lazy"
+                      width={800}
+                      height={600}
+                      sizes="(min-width: 1024px) 33vw, (min-width: 640px) 50vw, 100vw"
                       className="aspect-[4/3] w-full object-cover transition-transform duration-700 group-hover:scale-[1.07]"
                     />
                   </div>

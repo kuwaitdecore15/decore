@@ -132,7 +132,7 @@ export default async function AdminDashboardPage() {
         </div>
         {latest.length === 0 ? (
           <EmptyState
-            icon={Inbox}
+            icon="inbox"
             title="No inquiries yet"
             description="When visitors send a contact or quote request from the website, it will appear here."
           />

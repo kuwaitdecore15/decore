@@ -6,6 +6,12 @@
  * centered serif label. Run with: npm run placeholders
  *
  * File names mirror the references in src/lib/seed-data.ts.
+ *
+ * NOTE: this script only generates SVG imagery. The VIDEO gallery seed
+ * items (public/seed/gallery-video-1.mp4, gallery-video-2.mp4) are tiny
+ * pre-generated H.264 sample reels (charcoal/gold brand slates, made with
+ * ffmpeg) and are committed as-is — replace them with real workshop footage
+ * uploaded to Supabase Storage in production.
  */
 import { mkdirSync, writeFileSync } from "node:fs";
 import { join } from "node:path";
@@ -64,7 +70,11 @@ function svg(p: Placeholder): string {
       <circle cx="${half}" cy="${half}" r="10"/>
     </g>`;
 
-  return `<svg xmlns="http://www.w3.org/2000/svg" width="${w}" height="${h}" viewBox="0 0 ${w} ${h}" role="img" aria-label="${label}">
+  // NOTE: the XML declaration is required — Next's image optimizer only
+  // detects SVG (for dangerouslyAllowSVG passthrough) when the file begins
+  // with "<?xml".
+  return `<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="${w}" height="${h}" viewBox="0 0 ${w} ${h}" role="img" aria-label="${label}">
   <defs>
     <radialGradient id="bg-${p.name}" cx="50%" cy="42%" r="75%">
       <stop offset="0%" stop-color="${CHARCOAL}"/>

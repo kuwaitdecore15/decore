@@ -2,6 +2,7 @@
 
 import { useState } from "react";
 import Link from "next/link";
+import Image from "next/image";
 import { useRouter } from "next/navigation";
 import { Layers, Pencil } from "lucide-react";
 import type { Service } from "@prisma/client";
@@ -68,7 +69,7 @@ export default function ServicesTable({
     return (
       <Card>
         <EmptyState
-          icon={Layers}
+          icon="layers"
           title="No services yet"
           description="Add your first service — for example “Gypsum Ceilings” or “TV Walls” — and it will appear on the public services page."
           action={
@@ -102,10 +103,12 @@ export default function ServicesTable({
                 <tr key={s.id} className="border-b border-charcoal/5 transition last:border-0 hover:bg-ivory">
                   <td className="px-6 py-3">
                     {s.imageUrl ? (
-                      // eslint-disable-next-line @next/next/no-img-element
-                      <img
+                      <Image
                         src={s.imageUrl}
                         alt=""
+                        width={64}
+                        height={48}
+                        unoptimized
                         className="h-12 w-16 rounded-lg border border-charcoal/10 object-cover"
                       />
                     ) : (

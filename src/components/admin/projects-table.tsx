@@ -2,6 +2,7 @@
 
 import { useState } from "react";
 import Link from "next/link";
+import Image from "next/image";
 import { useRouter } from "next/navigation";
 import { Briefcase, Pencil, Star } from "lucide-react";
 import type { AdminRole } from "@/lib/auth";
@@ -74,7 +75,7 @@ export default function ProjectsTable({
     return (
       <Card>
         <EmptyState
-          icon={Briefcase}
+          icon="briefcase"
           title="No projects yet"
           description="Showcase your first completed project — a villa majlis, a boutique ceiling — with photos and before/after shots."
           action={
@@ -112,10 +113,12 @@ export default function ProjectsTable({
                         isVideo(thumb) ? (
                           <video src={thumb} muted className="h-12 w-16 rounded-lg border border-charcoal/10 object-cover" />
                         ) : (
-                          // eslint-disable-next-line @next/next/no-img-element
-                          <img
+                          <Image
                             src={thumb}
                             alt=""
+                            width={64}
+                            height={48}
+                            unoptimized
                             className="h-12 w-16 rounded-lg border border-charcoal/10 object-cover"
                           />
                         )

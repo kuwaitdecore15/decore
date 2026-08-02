@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import Image from "next/image";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { ArrowRight, Gem, Hourglass, Lightbulb, ShieldCheck } from "lucide-react";
@@ -90,10 +91,12 @@ export default async function AboutPage({
                 className="absolute -bottom-5 -start-5 h-full w-full rounded-card border border-gold/40"
               />
               <div className="relative overflow-hidden rounded-card shadow-card">
-                <img
+                <Image
                   src="/seed/about-atelier.svg"
                   alt={t.storyTitle}
-                  loading="lazy"
+                  width={1200}
+                  height={900}
+                  sizes="(min-width: 1024px) 50vw, 100vw"
                   className="aspect-[4/3] w-full object-cover"
                 />
               </div>
@@ -151,10 +154,11 @@ export default async function AboutPage({
               <Reveal key={m.name} delay={i * 0.1}>
                 <div className="group text-center">
                   <div className="relative mx-auto aspect-[4/5] overflow-hidden rounded-card border border-charcoal/5 shadow-card transition-all duration-500 group-hover:border-gold/40 group-hover:shadow-card-hover">
-                    <img
+                    <Image
                       src={m.img}
                       alt={m.name}
-                      loading="lazy"
+                      fill
+                      sizes="(min-width: 1024px) 25vw, (min-width: 640px) 50vw, 100vw"
                       className="h-full w-full object-cover transition-transform duration-700 group-hover:scale-[1.06]"
                     />
                     <div

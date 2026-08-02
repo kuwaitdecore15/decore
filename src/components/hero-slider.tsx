@@ -1,5 +1,6 @@
 "use client";
 
+import Image from "next/image";
 import Link from "next/link";
 import { AnimatePresence, motion } from "framer-motion";
 import { ChevronLeft, ChevronRight } from "lucide-react";
@@ -66,10 +67,13 @@ export default function HeroSlider({
             i === index ? "opacity-100" : "opacity-0"
           }`}
         >
-          <img
+          <Image
             key={`${s.imageUrl}-${i === index}`}
             src={s.imageUrl}
             alt=""
+            fill
+            sizes="100vw"
+            priority={i === 0}
             className={`h-full w-full object-cover brightness-[0.85] ${i === index ? "animate-kenburns" : ""}`}
           />
         </div>
@@ -78,6 +82,8 @@ export default function HeroSlider({
       {/* Gold-tinted gradient overlays */}
       <div aria-hidden className="absolute inset-0 bg-gradient-to-b from-charcoal/85 via-charcoal/55 to-charcoal/90" />
       <div aria-hidden className="absolute inset-0 bg-[radial-gradient(ellipse_at_center,rgba(201,162,39,0.14),transparent_60%)]" />
+      {/* Signature arabesque texture */}
+      <div aria-hidden className="bg-arabesque pointer-events-none absolute inset-0" />
 
       {/* Content */}
       <div className="container relative z-10 pb-28 pt-36 text-center">

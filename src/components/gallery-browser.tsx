@@ -2,6 +2,7 @@
 
 import { AnimatePresence, motion } from "framer-motion";
 import { ChevronLeft, ChevronRight, Play, X } from "lucide-react";
+import Image from "next/image";
 import { useCallback, useEffect, useState } from "react";
 import type { Locale } from "@/i18n/config";
 
@@ -122,10 +123,11 @@ export default function GalleryBrowser({
               {item.type === "VIDEO" ? (
                 <video src={item.url} muted playsInline preload="metadata" className="h-full w-full object-cover" />
               ) : (
-                <img
+                <Image
                   src={item.url}
                   alt={item.title}
-                  loading="lazy"
+                  fill
+                  sizes="(min-width: 1024px) 33vw, (min-width: 640px) 50vw, 100vw"
                   className="h-full w-full object-cover transition-transform duration-700 group-hover:scale-[1.08]"
                 />
               )}
@@ -203,7 +205,13 @@ export default function GalleryBrowser({
               {current.type === "VIDEO" ? (
                 <video src={current.url} controls autoPlay className="max-h-[78vh] w-auto rounded-card" />
               ) : (
-                <img src={current.url} alt={current.title} className="max-h-[78vh] w-auto rounded-card border border-gold/20 object-contain" />
+                <Image
+                  src={current.url}
+                  alt={current.title}
+                  width={1600}
+                  height={1200}
+                  className="max-h-[78vh] w-auto rounded-card border border-gold/20 object-contain"
+                />
               )}
               {current.title ? (
                 <figcaption className="mt-4 text-center font-heading text-lg text-ivory/85">

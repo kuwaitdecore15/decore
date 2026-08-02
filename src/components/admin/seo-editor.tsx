@@ -2,7 +2,7 @@
 
 import { useState, type FormEvent } from "react";
 import { useRouter } from "next/navigation";
-import { Globe, Pencil, Save, X } from "lucide-react";
+import { Pencil, Save, X } from "lucide-react";
 import {
   Badge,
   Banner,
@@ -99,7 +99,7 @@ export default function SeoEditor({ pages: initial }: { pages: SeoPageRow[] }) {
     return (
       <Card>
         <EmptyState
-          icon={Globe}
+          icon="globe"
           title="No pages configured"
           description="SEO entries appear once the site pages are defined."
         />

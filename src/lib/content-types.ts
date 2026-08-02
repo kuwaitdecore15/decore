@@ -95,12 +95,27 @@ export interface TestimonialItem {
   rating: number;
 }
 
+/** §4.6 promotional banner — gold-on-charcoal CTA strip on the homepage. */
+export interface HomeBannerContent {
+  imageUrl: string;
+  eyebrowEn: string;
+  eyebrowAr: string;
+  titleEn: string;
+  titleAr: string;
+  textEn: string;
+  textAr: string;
+  ctaLabelEn: string;
+  ctaLabelAr: string;
+  ctaLink: string;
+}
+
 export interface HomepageContentMap {
   hero: { slides: HeroSlide[] };
   about: HomeAboutContent;
   why_choose_us: { items: WhyChooseUsItem[] };
   stats: { items: StatItem[] };
   testimonials: { items: TestimonialItem[] };
+  banner: HomeBannerContent;
 }
 
 export type HomeSectionKey = keyof HomepageContentMap;

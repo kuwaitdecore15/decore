@@ -132,7 +132,7 @@ export type SeoInput = z.infer<typeof seoSchema>;
 
 /** Homepage section payload is validated loosely — shape lives in content-types.ts */
 export const homepageSectionSchema = z.object({
-  section: z.enum(["hero", "about", "why_choose_us", "stats", "testimonials"]),
+  section: z.enum(["hero", "about", "why_choose_us", "stats", "testimonials", "banner"]),
   content: z.record(z.unknown()),
 });
 export type HomepageSectionInput = z.infer<typeof homepageSectionSchema>;

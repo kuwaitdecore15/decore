@@ -238,6 +238,17 @@ export const seedGallery: GalleryCategoryData[] = [
       { type: "IMAGE", url: img("project-fahaheel-restaurant-3"), titleEn: "Detail carving in progress", titleAr: "نحت التفاصيل قيد التنفيذ" },
     ],
   },
+  {
+    nameEn: "Films",
+    nameAr: "مقاطع",
+    sortOrder: 5,
+    items: [
+      // Short local sample reels (public/seed/*.mp4) — replace with real
+      // workshop footage uploaded to Supabase Storage in production.
+      { type: "VIDEO", url: "/seed/gallery-video-1.mp4", titleEn: "Inside the atelier", titleAr: "داخل المرسم الفني" },
+      { type: "VIDEO", url: "/seed/gallery-video-2.mp4", titleEn: "Crafted in Kuwait", titleAr: "صُنع في الكويت" },
+    ],
+  },
 ];
 
 export const seedHomepage: HomepageContentMap = {
@@ -316,6 +327,20 @@ export const seedHomepage: HomepageContentMap = {
       { value: 480, suffix: "+", labelEn: "Happy Clients", labelAr: "عميل سعيد" },
       { value: 40, suffix: "", labelEn: "Skilled Craftsmen", labelAr: "حرفي ماهر" },
     ],
+  },
+  banner: {
+    imageUrl: img("hero-2"),
+    eyebrowEn: "Limited Autumn Offer",
+    eyebrowAr: "عرض الخريف المحدود",
+    titleEn: "Book Your Majlis Before the Season",
+    titleAr: "احجز مجلسك قبل الموسم",
+    textEn:
+      "Reserve your gypsum ceiling or feature wall before the winter rush and receive a complimentary layered-lighting design consultation with every project.",
+    textAr:
+      "احجز سقفك الجبسي أو جدارك المميز قبل ذروة الشتاء واحصل على استشارة مجانية لتصميم الإضاءة المتعددة الطبقات مع كل مشروع.",
+    ctaLabelEn: "Claim Your Free Consultation",
+    ctaLabelAr: "احصل على استشارتك المجانية",
+    ctaLink: "/quote",
   },
   testimonials: {
     items: [

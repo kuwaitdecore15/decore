@@ -10,12 +10,13 @@ export const metadata: Metadata = {
 };
 
 export default async function AdminHomepagePage() {
-  const [hero, about, why, stats, testimonials] = await Promise.all([
+  const [hero, about, why, stats, testimonials, banner] = await Promise.all([
     getHomepageContent("hero"),
     getHomepageContent("about"),
     getHomepageContent("why_choose_us"),
     getHomepageContent("stats"),
     getHomepageContent("testimonials"),
+    getHomepageContent("banner"),
   ]);
 
   const sections: HomepageContentMap = {
@@ -24,6 +25,7 @@ export default async function AdminHomepagePage() {
     why_choose_us: why,
     stats,
     testimonials,
+    banner,
   };
 
   return (

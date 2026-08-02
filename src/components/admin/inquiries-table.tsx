@@ -2,7 +2,7 @@
 
 import { useState } from "react";
 import { useRouter } from "next/navigation";
-import { Inbox, Paperclip, X } from "lucide-react";
+import { Paperclip, X } from "lucide-react";
 import type { AdminRole } from "@/lib/auth";
 import {
   Badge,
@@ -135,7 +135,7 @@ export default function InquiriesTable({
       <Card className="overflow-hidden">
         {inquiries.length === 0 ? (
           <EmptyState
-            icon={Inbox}
+            icon="inbox"
             title="No inquiries match"
             description="Try widening the filters — or wait for the next contact or quote request from the website."
           />

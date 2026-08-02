@@ -2,6 +2,7 @@
 
 import { useRef, useState } from "react";
 import { ImagePlus, Link2, Video } from "lucide-react";
+import Image from "next/image";
 import { Banner, Spinner, inputCls } from "@/components/admin/ui";
 
 /**
@@ -103,10 +104,12 @@ export default function UploadField({
         isVideo ? (
           <video src={value} controls className="max-h-40 rounded-lg border border-charcoal/10" />
         ) : (
-          // eslint-disable-next-line @next/next/no-img-element
-          <img
+          <Image
             src={value}
             alt="preview"
+            width={96}
+            height={96}
+            unoptimized
             className="h-24 w-auto rounded-lg border border-charcoal/10 object-cover"
           />
         )

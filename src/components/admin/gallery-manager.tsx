@@ -2,7 +2,8 @@
 
 import { useState, type FormEvent } from "react";
 import { useRouter } from "next/navigation";
-import { FolderOpen, Images, Pencil, Play, Plus, X } from "lucide-react";
+import { Pencil, Play, Plus, X } from "lucide-react";
+import Image from "next/image";
 import type { GalleryCategory, GalleryItem } from "@prisma/client";
 import type { AdminRole } from "@/lib/auth";
 import UploadField from "@/components/admin/upload-field";
@@ -284,7 +285,7 @@ export default function GalleryManager({
         </div>
         {categories.length === 0 ? (
           <EmptyState
-            icon={FolderOpen}
+            icon="folder-open"
             title="No categories yet"
             description="Create categories like “False Ceilings” or “TV Walls” to group gallery items as filters on the public page."
           />
@@ -358,7 +359,7 @@ export default function GalleryManager({
 
         {sorted.length === 0 ? (
           <EmptyState
-            icon={Images}
+            icon="images"
             title="No gallery items here"
             description="Upload photos or videos of completed ceilings, walls and lighting work — they appear instantly on the public gallery."
           />
@@ -378,8 +379,14 @@ export default function GalleryManager({
                       </span>
                     </>
                   ) : (
-                    // eslint-disable-next-line @next/next/no-img-element
-                    <img src={item.url} alt={item.titleEn ?? ""} className="h-full w-full object-cover" loading="lazy" />
+                    <Image
+                      src={item.url}
+                      alt={item.titleEn ?? ""}
+                      fill
+                      unoptimized
+                      sizes="(min-width: 1024px) 25vw, (min-width: 640px) 33vw, 50vw"
+                      className="h-full w-full object-cover"
+                    />
                   )}
                 </div>
                 <div className="p-3">

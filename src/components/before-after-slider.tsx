@@ -1,6 +1,7 @@
 "use client";
 
 import { ChevronsLeftRight } from "lucide-react";
+import Image from "next/image";
 import { useCallback, useRef, useState } from "react";
 
 /**
@@ -67,10 +68,10 @@ export default function BeforeAfterSlider({
       className="group relative aspect-[16/10] w-full cursor-ew-resize touch-none select-none overflow-hidden rounded-card border border-gold/20 shadow-card outline-none focus-visible:ring-2 focus-visible:ring-gold"
     >
       {/* After (base layer) */}
-      <img src={afterUrl} alt={`${alt} — ${afterLabel}`} className="absolute inset-0 h-full w-full object-cover" draggable={false} />
+      <Image src={afterUrl} alt={`${alt} — ${afterLabel}`} fill sizes="(min-width: 1280px) 1200px, 100vw" className="absolute inset-0 h-full w-full object-cover" draggable={false} />
       {/* Before (clipped layer) */}
       <div className="absolute inset-0" style={{ clipPath: `inset(0 ${100 - pos}% 0 0)` }}>
-        <img src={beforeUrl} alt={`${alt} — ${beforeLabel}`} className="absolute inset-0 h-full w-full object-cover" draggable={false} />
+        <Image src={beforeUrl} alt={`${alt} — ${beforeLabel}`} fill sizes="(min-width: 1280px) 1200px, 100vw" className="absolute inset-0 h-full w-full object-cover" draggable={false} />
       </div>
 
       {/* Labels */}

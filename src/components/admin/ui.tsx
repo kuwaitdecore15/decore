@@ -1,7 +1,21 @@
 "use client";
 
 import { useState, type ReactNode } from "react";
-import { AlertCircle, CheckCircle2, Loader2, Trash2, type LucideIcon } from "lucide-react";
+import {
+  AlertCircle,
+  Briefcase,
+  CheckCircle2,
+  FolderOpen,
+  Globe,
+  Images,
+  Inbox,
+  Layers,
+  Loader2,
+  ScrollText,
+  Trash2,
+  Users,
+  type LucideIcon,
+} from "lucide-react";
 
 /**
  * Admin design system primitives — charcoal/gold on ivory, matching the
@@ -131,17 +145,44 @@ export function Field({
 
 // ── Empty state ─────────────────────────────────────────────────────────────
 
+/*
+ * EmptyState is rendered from BOTH server and client components, so the icon
+ * arrives as a serializable string key and is mapped to a Lucide component
+ * here, inside the client module (functions cannot cross the RSC boundary).
+ */
+export type EmptyStateIcon =
+  | "inbox"
+  | "scroll-text"
+  | "users"
+  | "briefcase"
+  | "globe"
+  | "layers"
+  | "folder-open"
+  | "images";
+
+const emptyStateIcons: Record<EmptyStateIcon, LucideIcon> = {
+  inbox: Inbox,
+  "scroll-text": ScrollText,
+  users: Users,
+  briefcase: Briefcase,
+  globe: Globe,
+  layers: Layers,
+  "folder-open": FolderOpen,
+  images: Images,
+};
+
 export function EmptyState({
-  icon: Icon,
+  icon,
   title,
   description,
   action,
 }: {
-  icon: LucideIcon;
+  icon: EmptyStateIcon;
   title: string;
   description: string;
   action?: ReactNode;
 }) {
+  const Icon = emptyStateIcons[icon] ?? Inbox;
   return (
     <div className="flex flex-col items-center justify-center px-6 py-16 text-center">
       <span className="flex h-14 w-14 items-center justify-center rounded-full bg-gold-faint">

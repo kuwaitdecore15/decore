@@ -2,7 +2,7 @@
 
 import { useState, type FormEvent } from "react";
 import { useRouter } from "next/navigation";
-import { KeyRound, Pencil, Plus, UserPlus, Users, X } from "lucide-react";
+import { KeyRound, Pencil, Plus, UserPlus, X } from "lucide-react";
 import {
   Badge,
   Banner,
@@ -145,7 +145,7 @@ export default function UsersManager({
       <Card className="overflow-hidden">
         {users.length === 0 ? (
           <EmptyState
-            icon={Users}
+            icon="users"
             title="No admin accounts found"
             description="The database may be unreachable, or no admins have been seeded yet."
           />

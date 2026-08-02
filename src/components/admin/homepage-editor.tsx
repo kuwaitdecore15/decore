@@ -6,6 +6,7 @@ import { Plus, Save, Trash2 } from "lucide-react";
 import type {
   HeroSlide,
   HomeAboutContent,
+  HomeBannerContent,
   HomepageContentMap,
   HomeSectionKey,
   StatItem,
@@ -36,6 +37,7 @@ const TABS: { key: HomeSectionKey; label: string }[] = [
   { key: "why_choose_us", label: "Why Choose Us" },
   { key: "stats", label: "Statistics" },
   { key: "testimonials", label: "Testimonials" },
+  { key: "banner", label: "Promo Banner" },
 ];
 
 const ICONS = ["Award", "Ruler", "Clock", "ShieldCheck", "Sparkles", "Users"] as const;
@@ -67,6 +69,7 @@ export default function HomepageEditor({ sections }: { sections: HomepageContent
   const [testimonials, setTestimonials] = useState<TestimonialItem[]>(
     sections.testimonials.items ?? []
   );
+  const [banner, setBanner] = useState<HomeBannerContent>(sections.banner);
 
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState<string | null>(null);
@@ -89,6 +92,8 @@ export default function HomepageEditor({ sections }: { sections: HomepageContent
         return { items: statItems };
       case "testimonials":
         return { items: testimonials };
+      case "banner":
+        return banner as unknown as Record<string, unknown>;
     }
   }
 
@@ -412,6 +417,58 @@ export default function HomepageEditor({ sections }: { sections: HomepageContent
             ))
           )}
           <SaveBar busy={busy} onSave={() => save("testimonials")} label="Save testimonials" />
+        </Card>
+      ) : null}
+
+      {/* ── Promo banner (§4.6) ── */}
+      {tab === "banner" ? (
+        <Card className="space-y-5 p-6">
+          <p className="text-sm text-stone2">
+            The promotional CTA strip rendered on the homepage between the statistics and latest
+            projects sections. Leave the title empty to hide the banner.
+          </p>
+          <Field label="Background image">
+            <UploadField
+              kind="image"
+              folder="homepage"
+              value={banner.imageUrl}
+              onChange={(url) => setBanner((b) => ({ ...b, imageUrl: url }))}
+            />
+          </Field>
+          <div className="grid gap-5 sm:grid-cols-2">
+            <Field label="Eyebrow (English)">
+              <input value={banner.eyebrowEn} onChange={(e) => setBanner((b) => ({ ...b, eyebrowEn: e.target.value }))} className={inputCls} />
+            </Field>
+            <Field label="Eyebrow (Arabic)" dir="rtl">
+              <input value={banner.eyebrowAr} onChange={(e) => setBanner((b) => ({ ...b, eyebrowAr: e.target.value }))} className={inputCls} />
+            </Field>
+            <Field label="Title (English)">
+              <input value={banner.titleEn} onChange={(e) => setBanner((b) => ({ ...b, titleEn: e.target.value }))} className={inputCls} />
+            </Field>
+            <Field label="Title (Arabic)" dir="rtl">
+              <input value={banner.titleAr} onChange={(e) => setBanner((b) => ({ ...b, titleAr: e.target.value }))} className={inputCls} />
+            </Field>
+          </div>
+          <div className="grid gap-5 sm:grid-cols-2">
+            <Field label="Text (English)">
+              <textarea rows={4} value={banner.textEn} onChange={(e) => setBanner((b) => ({ ...b, textEn: e.target.value }))} className={inputCls} />
+            </Field>
+            <Field label="Text (Arabic)" dir="rtl">
+              <textarea rows={4} value={banner.textAr} onChange={(e) => setBanner((b) => ({ ...b, textAr: e.target.value }))} className={inputCls} />
+            </Field>
+          </div>
+          <div className="grid gap-5 sm:grid-cols-3">
+            <Field label="CTA label (English)">
+              <input value={banner.ctaLabelEn} onChange={(e) => setBanner((b) => ({ ...b, ctaLabelEn: e.target.value }))} className={inputCls} />
+            </Field>
+            <Field label="CTA label (Arabic)" dir="rtl">
+              <input value={banner.ctaLabelAr} onChange={(e) => setBanner((b) => ({ ...b, ctaLabelAr: e.target.value }))} className={inputCls} />
+            </Field>
+            <Field label="CTA link" hint="Site path, e.g. /quote — the locale prefix is added automatically.">
+              <input value={banner.ctaLink} onChange={(e) => setBanner((b) => ({ ...b, ctaLink: e.target.value }))} className={inputCls} dir="ltr" placeholder="/quote" />
+            </Field>
+          </div>
+          <SaveBar busy={busy} onSave={() => save("banner")} label="Save promo banner" />
         </Card>
       ) : null}
     </div>
