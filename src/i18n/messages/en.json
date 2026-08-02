@@ -12,6 +12,12 @@
     "contact": "Contact",
     "quote": "Get Free Quote"
   },
+  "header": {
+    "openMenu": "Open menu",
+    "closeMenu": "Close menu",
+    "language": "Language",
+    "callUs": "Call us"
+  },
   "common": {
     "readMore": "Read More",
     "viewAll": "View All",
@@ -42,11 +48,16 @@
   },
   "home": {
     "heroEyebrow": "Gypsum Artistry · Kuwait",
+    "heroQuoteCta": "Get Free Quote",
+    "heroProjectsCta": "View Projects",
     "introEyebrow": "Who We Are",
+    "introCta": "Discover Our Story",
     "featuredEyebrow": "Signature Designs",
     "featuredTitle": "Featured Gypsum Designs",
     "featuredSubtitle": "A curated selection of ceilings, walls and lighting concepts crafted for Kuwait's finest homes and businesses.",
     "whyEyebrow": "Why Choose Us",
+    "whyTitle": "The Decore Difference",
+    "whySubtitle": "Four promises we make to every client — and keep on every site, every time.",
     "servicesEyebrow": "Our Services",
     "servicesTitle": "Craftsmanship for Every Space",
     "servicesSubtitle": "From a single feature wall to complete villa fit-outs, every project receives the same obsessive attention to detail.",
@@ -54,6 +65,7 @@
     "projectsTitle": "Latest Projects",
     "projectsSubtitle": "Real spaces, transformed. Browse recent commissions across Kuwait's homes, villas, offices and commercial venues.",
     "statsEyebrow": "Our Journey in Numbers",
+    "statsTitle": "Measured in Trust",
     "statsProjects": "Projects Completed",
     "statsYears": "Years of Experience",
     "statsClients": "Happy Clients",
@@ -84,6 +96,17 @@
     "value4Desc": "A written warranty and a maintenance line that answers — long after the final coat of paint.",
     "timelineEyebrow": "Milestones",
     "timelineTitle": "Our Journey",
+    "teamEyebrow": "The Team",
+    "teamTitle": "The Hands Behind the Craft",
+    "teamSubtitle": "Designers, engineers and master craftsmen — one team, one standard.",
+    "team1Name": "Ahmad Al-Kandari",
+    "team1Role": "Founder & Master Craftsman",
+    "team2Name": "Sara Al-Mutawa",
+    "team2Role": "Head of Design",
+    "team3Name": "Mahmoud Hassan",
+    "team3Role": "Site Operations Director",
+    "team4Name": "Yousef Al-Enezi",
+    "team4Role": "Lighting Engineer",
     "milestone1Year": "2009",
     "milestone1Title": "The Workshop Opens",
     "milestone1Desc": "Two craftsmen, one rented space in Shuwaikh, and a reputation built ceiling by ceiling.",
@@ -107,7 +130,10 @@
     "detailCtaTitle": "Interested in this service?",
     "detailCtaSubtitle": "Get a free, no-obligation quote tailored to your space.",
     "backToServices": "All Services",
-    "otherServices": "Explore Other Services"
+    "otherServices": "Explore Other Services",
+    "ctaTitle": "Not Sure Which Service Fits Your Space?",
+    "ctaSubtitle": "Send us a photo of your room — our designers will recommend the right treatment and a free estimate.",
+    "featuredLabel": "Popular"
   },
   "projects": {
     "eyebrow": "Portfolio",
@@ -121,12 +147,18 @@
     "timelineTitle": "Project Journey",
     "timelineSubtitle": "From bare concrete to finished elegance — follow the transformation step by step.",
     "relatedTitle": "More Projects",
+    "prevProject": "Previous Project",
+    "nextProject": "Next Project",
+    "ctaTitle": "Imagine Your Space, Transformed",
+    "ctaSubtitle": "Every project above began with a free consultation — yours can too.",
     "empty": "No projects in this category yet — check back soon."
   },
   "gallery": {
     "eyebrow": "Gallery",
     "title": "Moments of Craft",
-    "subtitle": "Photos and films from our workshops, sites and finished spaces across Kuwait."
+    "subtitle": "Photos and films from our workshops, sites and finished spaces across Kuwait.",
+    "empty": "No items in this category yet.",
+    "videoBadge": "Video"
   },
   "contact": {
     "eyebrow": "Contact Us",
@@ -140,6 +172,7 @@
     "hoursLabel": "Working Hours",
     "followUs": "Follow Us",
     "mapTitle": "Find Us",
+    "formTitle": "Send Us a Message",
     "formName": "Full Name",
     "formPhone": "Phone Number",
     "formEmail": "Email Address",
@@ -154,6 +187,7 @@
   "quote": {
     "eyebrow": "Free Quote",
     "title": "Get Your Free Quote",
+    "formTitle": "Project Details",
     "subtitle": "Fill in the details below — your request is saved with our team and you'll be taken straight to WhatsApp to send it instantly.",
     "formName": "Full Name",
     "formPhone": "Phone Number",

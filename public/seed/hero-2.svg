@@ -1,0 +1,36 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1600" height="900" viewBox="0 0 1600 900" role="img" aria-label="Where Light Meets Sculpture">
+  <defs>
+    <radialGradient id="bg-hero-2" cx="50%" cy="42%" r="75%">
+      <stop offset="0%" stop-color="#1C1C1E"/>
+      <stop offset="100%" stop-color="#141416"/>
+    </radialGradient>
+    <linearGradient id="gold-hero-2" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#E8C766"/>
+      <stop offset="55%" stop-color="#C9A227"/>
+      <stop offset="100%" stop-color="#C9A227"/>
+    </linearGradient>
+    <pattern id="lat-hero-2" width="120" height="120" patternUnits="userSpaceOnUse">
+      
+    <g fill="none" stroke="#C9A227" stroke-width="1">
+      <rect x="26" y="26" width="68" height="68"/>
+      <rect x="26" y="26" width="68" height="68" transform="rotate(45 60 60)"/>
+      <circle cx="60" cy="60" r="10"/>
+    </g>
+    </pattern>
+  </defs>
+
+  <rect width="1600" height="900" fill="url(#bg-hero-2)"/>
+  <rect width="1600" height="900" fill="url(#lat-hero-2)" opacity="0.05"/>
+
+  <!-- double gold frame -->
+  <rect x="50" y="50" width="1500" height="800" fill="none" stroke="#C9A227" stroke-width="1.5" opacity="0.85"/>
+  <rect x="60" y="60" width="1480" height="780" fill="none" stroke="#C9A227" stroke-width="0.75" opacity="0.45"/>
+
+  <!-- diamond ornament -->
+  <g transform="translate(800 450)" opacity="0.95">
+    <rect x="-13" y="-13" width="26" height="26" transform="rotate(45)" fill="none" stroke="url(#gold-hero-2)" stroke-width="1.5"/>
+    <rect x="-6.5" y="-6.5" width="13" height="13" transform="rotate(45)" fill="url(#gold-hero-2)"/>
+  </g>
+
+  
+</svg>
